@@ -28,6 +28,7 @@ acknowledgement within a few days. There is no bounty program.
   environment-configured, never derived from user input (no SSRF), and user
   values reach upstream URLs only via `URLSearchParams` / `encodeURIComponent`.
 - Web rendering is React/JSX only (no `innerHTML`/`dangerouslySetInnerHTML`).
+- Request bodies are capped at 1 MB before parsing.
 - Allowlist CORS; per-IP rate limiting on routing/search and on `/fix-submit`;
   security headers on both the API (`hono/secure-headers`) and the web app
   (`web/vercel.json`).

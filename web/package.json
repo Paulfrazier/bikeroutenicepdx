@@ -10,10 +10,10 @@
     "typecheck": "tsc -b --noEmit"
   },
   "dependencies": {
+    "maplibre-gl": "^5.24.1",
+    "pmtiles": "^3.2.0",
     "react": "^18.3.0",
-    "react-dom": "^18.3.0",
-    "maplibre-gl": "^4.7.0",
-    "pmtiles": "^3.2.0"
+    "react-dom": "^18.3.0"
   },
   "devDependencies": {
     "@types/react": "^18.3.0",

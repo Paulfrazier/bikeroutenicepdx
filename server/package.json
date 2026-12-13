@@ -12,10 +12,10 @@
   },
   "dependencies": {
     "@hono/node-server": "^1.13.0",
-    "@hono/zod-validator": "^0.4.0",
+    "@hono/zod-validator": "^0.9.1",
     "hono": "^4.6.0",
     "newrelic": "^12.0.0",
-    "zod": "^3.23.0"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/newrelic": "^9.14.8",

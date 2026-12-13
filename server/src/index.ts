@@ -15,6 +15,7 @@
 // server/newrelic.cjs).
 import newrelic from "newrelic";
 import { Hono } from "hono";
+import { bodyLimit } from "hono/body-limit";
 import { cors } from "hono/cors";
 import { logger } from "hono/logger";
 import { secureHeaders } from "hono/secure-headers";
@@ -104,6 +105,16 @@ app.use("/route", rateLimit(ROUTING_LIMIT));
 app.use("/match", rateLimit(ROUTING_LIMIT));
 app.use("/corridor", rateLimit(ROUTING_LIMIT));
 app.use("/search", rateLimit({ limit: 60, windowMs: 60_000 })); // 60 req/min/IP
+
+// Cap request bodies before they are parsed or validated. A city-long route with
+// thousands of points is well under 1 MB.
+app.use(
+  "*",
+  bodyLimit({
+    maxSize: 1024 * 1024,
+    onError: (c) => c.json({ error: "request too large", code: "too_large" }, 413),
+  })
+);
 
 // ---------------------------------------------------------------------------
 // Routes
